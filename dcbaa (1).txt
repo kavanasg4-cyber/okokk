@@ -1,0 +1,106 @@
+<html>
+<head>
+    <title>Flipbook</title>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js " ></script>
+<script type="text/javascript" src="turn.min.js"></script>
+
+    <style>
+
+          body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: pink;
+            overflow:hidden;
+        }
+ header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #aaa;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            display: flex;
+            justify-content: normal;
+           
+        }
+#flipbook{
+           background:powderpink;
+           
+}
+#flipbook .shadow{
+-webkit-box-shadow:0 4px 10px #666;
+-moz-box-shadow:0 4px 10px #666;
+-ms-box-shadow:0 4px 10px #666;
+-o-box-shadow:0 4px 10px #666;
+box-shadow:0 4px 10px #666;
+}
+    </style>
+</head>
+<body>
+<header>
+        <button onclick="prevPage()">Previous</button>
+        <span id="pageNumber">1</span> / <span id="totalPages">12</span>
+        <button onclick="nextPage()">Next</button>
+        <button onclick="zoomIn()">Zoom In</button>
+        <button onclick="zoomOut()">Zoom Out</button>
+    </header>
+
+    
+        <div id="flipbook">
+          <div><img src="page-1.jpg" alt="Page 1" width="100%" height="100%" ></div>
+        <div><img src="page-2.jpg" alt="Page 2" width="100%" height="100%"></div>
+        <div><img src="page-3.jpg" alt="Page 3" width="100%" height="100%"></div>
+        <div ><img src="page-4.jpg" alt="Page 4" width="100%" height="100%"></div>
+        <div ><img src="page-5.jpg" alt="Page 5" width="100%" height="100%"></div>
+        <div ><img src="page-6.jpg" alt="Page 6" width="100%" height="100%"></div>
+        <div ><img src="page-7.jpg" alt="Page 7" width="100%" height="100%"></div>
+        <div ><img src="page-8.jpg" alt="Page 8" width="100%" height="100%"></div>
+        <div><img src="page-9.jpg" alt="Page 9" width="100%" height="100%"></div>
+         <div ><img src="page-10.jpg" alt="Page 10" width="100%" height="100%"></div>
+        <div><img src="page-11.jpg" alt="Page 11" width="100%" height="100%"></div>
+        <div><img src="page-12.jpg" alt="Page 12" width="100%" height="100%"></div>
+        </div>
+  
+  <script type="text/javascript">
+    $(document).ready(function() {
+        var flipbook = $('#flipbook').turn({
+            width: 600,
+            height: 400,
+            page: 1,
+            autoCenter: true,
+            duration: 1000,
+            when: {
+                turning: function(event, page, view) {
+                    $('#pageNumber').text(page);
+                }
+            }
+        });
+
+        window.prevPage = function() {
+            $('#flipbook').turn('previous');
+        };
+
+        window.nextPage = function() {
+            $('#flipbook').turn('next');
+        };
+
+        var zoomLevel = 1;
+        window.zoomIn = function() {
+            zoomLevel += 0.1;
+            $('#flipbook').css('transform', 'scale(' + zoomLevel + ')');
+        };
+
+        window.zoomOut = function() {
+            zoomLevel = Math.max(1, zoomLevel - 0.1);
+            $('#flipbook').css('transform', 'scale(' + zoomLevel + ')');
+        };
+    });
+</script>
+
+</body>
+</html>
